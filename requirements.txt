@@ -1,0 +1,14 @@
+docker
+pywin32
+dotenv
+langchain_groq
+langgraph
+langchain
+langchain-tavily
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+langchain_google_genai
+pydantic_settings
+uvicorn
+fastapi
+Jinja2

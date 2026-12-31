@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f9fc">
+    <title>BumpFix | Dependency upgrade</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="BumpFix home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BumpFix</span>
+      </a>
+      <span class="topbar-label">Automated dependency maintenance</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">DEPENDENCY WORKFLOW</p>
+        <h1>Upgrade with confidence.</h1>
+        <p class="intro-copy">
+          BumpFix updates one package, checks your tests, and prepares a pull
+          request if the project passes.
+        </p>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="card request-card" aria-labelledby="request-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">START A RUN</p>
+              <h2 id="request-title">Repository details</h2>
+            </div>
+            <span class="secure-label"><span aria-hidden="true">●</span> GitHub repository</span>
+          </div>
+
+          <form id="upgrade-form">
+            <label for="repo-url">Repository URL</label>
+            <input
+              id="repo-url"
+              name="repo_url"
+              type="url"
+              placeholder="https://github.com/owner/repository"
+              autocomplete="url"
+              required
+            >
+            <p class="field-help">Use the HTTPS URL of the repository to upgrade.</p>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="package-name">Package name</label>
+                <input
+                  id="package-name"
+                  name="package_name"
+                  type="text"
+                  placeholder="sqlalchemy"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+              <div class="field-group branch-field">
+                <label for="base-branch">Base branch</label>
+                <input
+                  id="base-branch"
+                  name="base_branch"
+                  type="text"
+                  value="main"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+            </div>
+
+            <button id="submit-button" class="primary-button" type="submit">
+              <span class="button-label">Start upgrade</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="form-footnote">
+              BumpFix creates a working branch. It does not merge the pull request.
+            </p>
+          </form>
+
+          <div id="result-panel" class="result-panel" hidden aria-live="polite"></div>
+        </section>
+
+        <aside class="card workflow-card" aria-labelledby="workflow-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">WHAT HAPPENS NEXT</p>
+              <h2 id="workflow-title">Workflow overview</h2>
+            </div>
+            <span id="status-badge" class="status-badge" data-state="ready">Ready</span>
+          </div>
+
+          <ol id="workflow-steps" class="workflow-steps">
+            <li class="workflow-step" data-step="baseline">
+              <span class="step-marker">1</span>
+              <div>
+                <h3>Check the baseline</h3>
+                <p>Run the repository tests before changing dependencies.</p>
+              </div>
+              <span class="step-state">Waiting</span>
+            </li>
+            <li class="workflow-step" data-step="upgrade">
+              <span class="step-marker">2</span>
+              <div>
+                <h3>Upgrade the package</h3>
+                <p>Update the requested dependency in the working copy.</p>
+              </div>
+              <span class="step-state">Waiting</span>
+            </li>
+            <li class="workflow-step" data-step="repair">
+              <span class="step-marker">3</span>
+              <div>
+                <h3>Run tests and repair</h3>
+                <p>If tests fail, the repair agent can inspect and edit the project.</p>
+              </div>
+              <span class="step-state">Waiting</span>
+            </li>
+            <li class="workflow-step" data-step="pull-request">
+              <span class="step-marker">4</span>
+              <div>
+                <h3>Publish the result</h3>
+                <p>When tests pass, push the branch and open a pull request.</p>
+              </div>
+              <span class="step-state">Waiting</span>
+            </li>
+          </ol>
+          <p class="workflow-note">
+            This API responds only when the workflow finishes. Live backend logs
+            are not currently streamed to the browser.
+          </p>
+        </aside>
+      </div>
+
+      <section class="card activity-card" aria-labelledby="activity-title">
+        <div class="card-heading activity-heading">
+          <div>
+            <p class="eyebrow">RUN ACTIVITY</p>
+            <h2 id="activity-title">Request updates</h2>
+          </div>
+          <span id="elapsed-time" class="elapsed-time"></span>
+        </div>
+        <div id="activity-log" class="activity-log" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="activity-entry">
+            <span class="activity-dot" aria-hidden="true"></span>
+            <p>Ready when you are. Submit repository details to start.</p>
+            <time>Now</time>
+          </div>
+        </div>
+      </section>
+      <p class="page-footer">Review the pull request and its test results before merging.</p>
+    </main>
+  </body>
+</html>
